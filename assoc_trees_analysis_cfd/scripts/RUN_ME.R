@@ -28,7 +28,7 @@ source("STEP_2_species_clustering.R")
 
 #This is when we create three brazillion plots to demonstrate the way the data looks
 df <- impact_TOTAL
-response <- df_wo_boundaries$adult_percent_live_canopy
+response <- df$adult_percent_live_canopy
 #Brace yourself; this will produce, conservatively, 9.6 billion plots
 source("STEP_3_initial_data_familiarization.R")
 #It's worth going through all of this pretty carefully to really understand the distribution and behavior of the data.
