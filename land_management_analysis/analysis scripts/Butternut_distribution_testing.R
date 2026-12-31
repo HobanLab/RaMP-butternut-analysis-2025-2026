@@ -37,6 +37,7 @@ library(starsExtra) #to use dist_to_nearest
 library(geostatsp) # To successfully use as.im
 library(tmaptools)
 library(tmap)
+library(ggplotify)
 
 #change this to your own working directory before starting!
 working_directory <- "~/GitHub/butternut-health-assessment-2025/land_management_analysis"
@@ -83,16 +84,18 @@ win <- as.owin(ILM_fixed_field_data_processed_box) #turning the box into a windo
 ILM_ppp <- as.ppp(st_coordinates(ILM_fixed_field_data_processed_sf), W = win) #creating the poisson point pattern for LM
 plot(ILM_ppp, pch = 16, cex = 0.5) # plotting the randomized point pattern
 K <- Kest(ILM_ppp, correction = "Ripley") # Ripley's K function, using the isotropic/Ripley correction
+png("Ripleys_K_for_Bounding_Box_ILM.png", width = 6, height = 4, units = "in", res=100)
 plot(K, main=NULL, las=1, legendargs=list(cex=0.8, xpd=TRUE)) # plotting Ripley's output
-ggsave("Ripleys K for Bounding Box ILM.png", plot = plot(K, main=NULL, las=1, legendargs=list(cex=0.8, xpd=TRUE)), width = 6, height = 4, units = "in")
+dev.off()
 
 # Convex Hull
 ILM_win_convex <- as.owin(trails_ILM_convex_hull)  #turning the convex hull into a window
 ILM_ppp_convex <- as.ppp(st_coordinates(ILM_fixed_field_data_processed_sf), W = ILM_win_convex) #creating the poisson point pattern for lm
 plot(ILM_ppp_convex, pch = 16, cex = 0.5) # plotting the randomized point pattern
 ILM_k_convex <- Kest(ILM_ppp_convex, correction = "Ripley") # Ripley's K function, using the isotropic/Ripley correction
+png("Ripleys_K_for_Convex_Hull_ILM.png", width = 6, height = 4, units = "in", res=100)
 plot(ILM_k_convex, main=NULL, las=1, legendargs=list(cex=0.8, xpd=TRUE))  # plotting Ripley's output
-ggsave("Ripleys K for Convex Hull ILM.png", plot(ILM_k_convex, main=NULL, las=1, legendargs=list(cex=0.8, xpd=TRUE)), width = 6, height = 4, units = "in")
+dev.off()
 
 #unlike Rebecca, I can't have the window set as a buffer around the trail network because those buffers overlap weirdly, so I skip that section
 
@@ -216,8 +219,9 @@ P <- ggplot()+
   geom_sf(data=ILM_fixed_field_data_processed_sf, aes(col = "red")) + #plotting the tree points
   geom_sf(data=ILM_ANN_Anlysis$random_points, fill = NA)+ #plotting the random points
   labs(title = "ILM ANN Random (Convex Hull) vs Real")
+png("ILM ANN Random (Convex Hull) vs Real.png", width = 6, height = 4, units = "in", res=100)
 P
-ggsave("ILM ANN Random (Convex Hull) vs Real.png", plot = P, width = 6, height = 4, units = "in")
+dev.off()
 
 #creating a histogram of the ANN Simulation Results
 P <- as_tibble(ILM_ANN_Anlysis$ann.r) %>%  #turns the list of ann values from the simulations of random points and turns it into a tibble/dataframe
@@ -227,8 +231,9 @@ P <- as_tibble(ILM_ANN_Anlysis$ann.r) %>%  #turns the list of ann values from th
   geom_vline(xintercept=ILM_ANN_Anlysis$observed_ANN, col = "red") + #adds a verticle line of our tree'\s' ANN
   labs(x = "ANN", title = "ILM ANN Simulated (Convex Hull) vs Real Value")+
   theme_classic()
+png("ILM ANN Simulated (Convex Hull) vs Real Value.png", width = 6, height = 4, units = "in", res=100)
 P
-ggsave("ILM ANN Simulated (Convex Hull) vs Real Value.png", plot = P, width = 6, height = 4, units = "in")
+dev.off()
 
 #### ANN Analysis (test for clustering/dispersion) while controlling for the trails ####
 
@@ -475,17 +480,18 @@ win <- as.owin(CPVT_fixed_field_data_processed_box) #turning the box into a wind
 CPVT_ppp <- as.ppp(st_coordinates(CPVT_fixed_field_data_processed_sf), W = win) #creating the poisson point pattern for LM
 plot(CPVT_ppp, pch = 16, cex = 0.5) # plotting the randomized point pattern
 K <- Kest(CPVT_ppp, correction = "Ripley") # Ripley's K function, using the isotropic/Ripley correction
+png("Ripleys K for Bounding Box CPVT.png", width = 6, height = 4, units = "in", res=100)
 plot(K, main=NULL, las=1, legendargs=list(cex=0.8, xpd=TRUE)) # plotting Ripley's output
-ggsave("Ripleys K for Bounding Box CPVT.png", plot = plot(K, main=NULL, las=1, legendargs=list(cex=0.8, xpd=TRUE)), width = 6, height = 4, units = "in")
+dev.off()
 
 # Convex Hull
 CPVT_win_convex <- as.owin(trails_CPVT_convex_hull)  #turning the convex hull into a window
 CPVT_ppp_convex <- as.ppp(st_coordinates(CPVT_fixed_field_data_processed_sf), W = CPVT_win_convex) #creating the poisson point pattern for lm
 plot(CPVT_ppp_convex, pch = 16, cex = 0.5) # plotting the randomized point pattern
 CPVT_k_convex <- Kest(CPVT_ppp_convex, correction = "Ripley") # Ripley's K function, using the isotropic/Ripley correction
+png("Ripleys K for Convex Hull CPVT.png", width = 6, height = 4, units = "in", res=100)
 plot(CPVT_k_convex, main=NULL, las=1, legendargs=list(cex=0.8, xpd=TRUE))  # plotting Ripley's output
-ggsave("Ripleys K for Convex Hull CPVT.png", plot = plot(CPVT_k_convex, main=NULL, las=1, legendargs=list(cex=0.8, xpd=TRUE)), width = 6, height = 4, units = "in")
-#manually saved---not sure why this is not working
+dev.off()
 
 #unlike Rebecca, I can't have the window set as a buffer around the trail network because those buffers overlap weirdly, so I skip that section
 
@@ -769,14 +775,15 @@ capture.output(summary(PPM0), file = "PPM_Null_trails_influence_CPVT.txt")
 #using a likelihood ratio test to compare the alternative and null models
 results <- anova(PPM0, PPM1, test="LRT")
 results
-tidy(results, conf.int = TRUE)
+#tidy(results, conf.int = TRUE)
 write.csv(results, "ANOVA_PPM_CPVT_trail_influence.csv")
 
 #plotting the alternative model
 P <- plot(effectfun(PPM1, "dist_near_trails_fixed_box_CPVT_inverse_im", se.fit = TRUE), main = "Distance to trails of CPVT",
      ylab = "Butternut Trees", xlab = "Inverse Distance to trails", legend = FALSE)
+png("Distance to trails of CPVT.png", width = 6, height = 4, units = "in", res=100)
 P
-#I saved this manually (pressing save image)
+dev.off()
 
 ## Using the non-inverse distance to trails raster ##
 
@@ -821,13 +828,15 @@ PPM0
 #using a likelihood ratio test to compare the alternative and null models
 results <- anova(PPM0, PPM1, test="LRT")
 results
-tidy(results, conf.int = TRUE)
+#tidy(results, conf.int = TRUE)
 write.csv(results, "ANOVA_PPM_CPVT_trail_distance_influence.csv")
 
 #plotting the alternative model
-plot(effectfun(PPM1, "dist_near_trails_fixed_box_CPVT_corrected_im", se.fit = TRUE), main = "Distance to trails of Charlotte Park",
+P <- plot(effectfun(PPM1, "dist_near_trails_fixed_box_CPVT_corrected_im", se.fit = TRUE), main = "Distance to trails of Charlotte Park",
      ylab = "Butternut Trees", xlab = "Distance to trails", legend = FALSE)
-#I also saved this manually (PPM Alternative distance to trails CPVT)
+png("PPM Alternative distance to trails CPVT.png", width = 6, height = 4, units = "in", res=100)
+P
+dev.off()
 
 #Butternuts by age
 #Plotting the butternuts and their distance to trails when they are colored by age, to see if age has any effect on their response to open areas
